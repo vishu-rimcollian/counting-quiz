@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>வாக்கு எண்ணிக்கை பணியாளர் மதிப்பீட்டு வினாடி வினா</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+Tamil:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --saffron: #e07b39;
+    --green: #2d6a4f;
+    --light-green: #d8f3dc;
+    --red: #c1121f;
+    --light-red: #fde8e8;
+    --gold: #d4a017;
+    --mid: #6b7280;
+    --border: #d1c9b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, #d1c9b844 27px, #d1c9b844 28px);
+    font-family: 'Noto Sans Tamil', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+
+  .header {
+    text-align: center;
+    padding: 32px 20px 24px;
+    border-bottom: 3px double var(--saffron);
+    margin-bottom: 32px;
+  }
+
+  .header::before {
+    content: "⚖";
+    font-size: 36px;
+    display: block;
+    margin-bottom: 8px;
+    color: var(--saffron);
+  }
+
+  .header h1 {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .header p {
+    font-size: 0.85rem;
+    color: var(--mid);
+    margin-top: 8px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 2px;
+    margin-top: 10px;
+  }
+
+  .progress-bar-wrap {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    background: var(--border);
+    border-radius: 2px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--saffron), var(--gold));
+    transition: width 0.5s ease;
+    border-radius: 2px;
+  }
+
+  .progress-label {
+    max-width: 680px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--mid);
+    font-weight: 600;
+  }
+
+  .quiz-card {
+    max-width: 680px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--saffron);
+    border-radius: 2px;
+    padding: 28px 28px 24px;
+    box-shadow: 4px 4px 0 var(--border);
+  }
+
+  .q-number {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 10px;
+  }
+
+  .q-category {
+    display: inline-block;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 2px 10px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  .q-text {
+    font-size: 1rem;
+    line-height: 1.75;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink);
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: #ede8de;
+    border-color: var(--saffron);
+    transform: translateX(3px);
+  }
+
+  .option-btn:disabled { cursor: default; transform: none; }
+
+  .option-key {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    min-width: 22px;
+    color: var(--mid);
+    padding-top: 2px;
+  }
+
+  .option-btn.correct { background: var(--light-green) !important; border-color: var(--green) !important; color: var(--green); }
+  .option-btn.correct .option-key { color: var(--green); }
+  .option-btn.wrong { background: var(--light-red) !important; border-color: var(--red) !important; color: var(--red); }
+  .option-btn.wrong .option-key { color: var(--red); }
+  .option-btn.reveal { background: var(--light-green) !important; border-color: var(--green) !important; color: var(--green); opacity: 0.65; }
+
+  .explanation {
+    display: none;
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #f0f7f4;
+    border-left: 3px solid var(--green);
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: #1d3a30;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .explanation.show { display: block; }
+
+  .explanation strong {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--green);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+  }
+
+  .nav-btn {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 9px 22px;
+    border: 2px solid var(--ink);
+    background: white;
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .nav-btn:hover { background: var(--ink); color: white; }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-btn:disabled:hover { background: white; color: var(--ink); }
+  .nav-btn.primary { background: var(--saffron); border-color: var(--saffron); color: white; }
+  .nav-btn.primary:hover { background: #c4692a; border-color: #c4692a; }
+
+  .score-card {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+    display: none;
+  }
+
+  .score-card.show { display: block; }
+
+  .score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 6px solid var(--saffron);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    background: white;
+    box-shadow: 0 0 0 10px var(--paper), 0 0 0 11px var(--border);
+  }
+
+  .score-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--saffron);
+  }
+
+  .score-denom {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    color: var(--mid);
+  }
+
+  .score-verdict {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .score-msg {
+    color: var(--mid);
+    font-size: 0.92rem;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  .restart-btn {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 12px 32px;
+    background: var(--green);
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.15s;
+  }
+
+  .restart-btn:hover { background: #1e4d38; }
+
+  .review-list {
+    text-align: left;
+    margin-top: 32px;
+    border-top: 2px solid var(--border);
+    padding-top: 24px;
+  }
+
+  .review-item {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border-radius: 2px;
+    border: 1px solid;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .review-item.ok { background: var(--light-green); border-color: var(--green); }
+  .review-item.bad { background: var(--light-red); border-color: var(--red); }
+  .review-item .ri-q { font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .review-item .ri-ans { font-size: 0.82rem; font-weight: 600; }
+  .review-item.ok .ri-ans { color: var(--green); }
+  .review-item.bad .ri-ans { color: var(--red); }
+
+  .review-heading {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  @media (max-width: 480px) {
+    .quiz-card { padding: 20px 16px 18px; }
+    .q-text { font-size: 0.93rem; }
+    .option-btn { font-size: 0.86rem; padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>வாக்கு எண்ணிக்கை பணியாளர்<br>மதிப்பீட்டு வினாடி வினா</h1>
+  <p>ECI EVM கையேடு (பதிப்பு 8, ஆகஸ்ட் 2023) மற்றும் ECI அறிவுறுத்தல் எண். 51/8/INST/2025-EMS, 24 ஜூன் 2025 அடிப்படையில்</p>
+  <span class="badge">இந்திய தேர்தல் ஆணையம் நடைமுறைகள்</span>
+</div>
+
+<div id="quiz-container">
+  <div class="progress-label">
+    <span id="prog-label">கேள்வி 1 / 20</span>
+    <span id="score-label">மதிப்பெண்: 0</span>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progress-bar" style="width:5%"></div>
+  </div>
+
+  <div class="quiz-card" id="quiz-card">
+    <div class="q-number" id="q-number">கேள்வி 1</div>
+    <div class="q-category" id="q-category"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="explanation" id="explanation"></div>
+    <div class="nav-row">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">← முந்தையது</button>
+      <button class="nav-btn primary" id="next-btn" onclick="navigate(1)" disabled>அடுத்தது →</button>
+    </div>
+  </div>
+</div>
+
+<div class="score-card" id="score-card">
+  <div class="score-circle">
+    <div class="score-num" id="final-score">0</div>
+    <div class="score-denom" id="final-denom">/ 20</div>
+  </div>
+  <div class="score-verdict" id="final-verdict"></div>
+  <div class="score-msg" id="final-msg"></div>
+  <button class="restart-btn" onclick="restart()">மீண்டும் முயற்சிக்கவும்</button>
+  <div class="review-list" id="review-list"></div>
+</div>
+
+<script>
+const questions = [
+  // ── பகுதி 1: EVM எண்ணிக்கை நடைமுறை ──────────────────────────────
+  {
+    category: "EVM — எண்ணிக்கைக்கு முன் சரிபார்ப்பு",
+    q: "கட்டுப்பாட்டு அலகிலிருந்து (Control Unit) எண்ணிக்கையை தொடங்குவதற்கு முன், எண்ணிக்கை மேற்பார்வையாளர் மொத்த வாக்குகளை சரிபார்த்து படிவம் 17C உடன் ஒப்பிட எந்த பொத்தானை அழுத்த வேண்டும்?",
+    options: ["RESULT பொத்தான்", "CLOSE பொத்தான்", "TOTAL பொத்தான்", "CLEAR பொத்தான்"],
+    answer: 2,
+    explanation: "விளக்கம்: CU-இல் பதிவான மொத்த வாக்குகளை கண்டறிய முதலில் 'TOTAL' பொத்தானை அழுத்த வேண்டும். இந்த எண்ணிக்கையை படிவம் 17C-இல் குறிப்பிட்டுள்ள EVM-இல் பதிவான மொத்த வாக்குகளுடன் ஒப்பிட்டு சரிபார்க்க வேண்டும்."
+  },
+  {
+    category: "EVM — CLOSE பொத்தான் நிலைமை",
+    q: "வாக்குப்பதிவு முடிந்த பிறகு தலைமை அதிகாரி CLOSE பொத்தானை அழுத்த மறந்துவிட்டார். எண்ணிக்கையின்போது TOTAL பொத்தானை அழுத்தியபோது வரும் வாக்கு எண்ணிக்கை படிவம் 17C-உடன் பொருந்துகிறது. எண்ணிக்கை மேற்பார்வையாளர் அடுத்து என்ன செய்ய வேண்டும்?",
+    options: [
+      "CU-ஐ ஒதுக்கி வைத்து திரும்பும் அதிகாரியின் (RO) பாதுகாப்பில் வைக்கவும்",
+      "முதலில் CLOSE பொத்தானை அழுத்தி, பின்னர் RESULT பொத்தானை அழுத்தி முடிவைப் பெறவும்",
+      "உடனடியாக VVPAT சீட்டுகளை எண்ணத் தொடங்கவும்",
+      "விஷயத்தை தேர்தல் ஆணையத்திடம் அனுப்பவும்"
+    ],
+    answer: 1,
+    explanation: "விளக்கம்: TOTAL பொத்தான் எண்ணிக்கை படிவம் 17C-உடன் பொருந்தினால், எண்ணிக்கை மேற்பார்வையாளர் கட்டுப்பாட்டு அலகின் CLOSE பொத்தானை முதலில் அழுத்தி, பின்னர் முடிவு தரவைப் பெற RESULT பொத்தானை அழுத்த வேண்டும். CLOSE பொத்தான் அழுத்தப்பட்ட பிறகே RESULT பொத்தானை அணுக முடியும்."
+  },
+  {
+    category: "EVM — CLOSE பொத்தான் / 17C பொருந்தாமை",
+    q: "வாக்குப்பதிவு முடிவில் CLOSE பொத்தான் அழுத்தப்படவில்லை. TOTAL அழுத்தியபோது CU-இல் உள்ள வாக்குகள் படிவம் 17C-உடன் பொருந்தவில்லை. ஜூன் 2025 ECI அறிவுறுத்தல்களின்படி சரியான நடவடிக்கை என்ன?",
+    options: [
+      "வெற்றி வித்தியாசம் அந்த வாக்குப்பெட்டியில் பதிவான வாக்குகளை விட அதிகமாக இருந்தால் அந்த வாக்குநிலையம் இல்லாமல் முடிவு அறிவிக்கவும்",
+      "எப்படியும் RESULT பொத்தானை அழுத்தி எண்ணிக்கையை பதிவு செய்யவும்",
+      "CU-ஐ ஒதுக்கி வைக்கவும்; அனைத்து வழக்கமான சுற்றுகளும் முடிந்த பிறகு அந்த வாக்குநிலையத்தின் VVPAT சீட்டுகளை VVPAT எண்ணிக்கை அமைவிடத்தில் எண்ணவும் — CU நிராகரிக்கப்படும்",
+      "கண்காணிப்பாளரை உடனடியாக தீர்வு காண அழைக்கவும்"
+    ],
+    answer: 2,
+    explanation: "விளக்கம்: 24 ஜூன் 2025 தேதியிட்ட ECI அறிவுறுத்தல் எண். 51/8/INST/2025-EMS படி, CU வாக்குகளும் படிவம் 17C-உம் பொருந்தாமல் இருப்பது வழக்கு 2(iii) ஆகும். வழக்கமான சுற்றுகளின்போது CU ஒதுக்கி வைக்கப்படும். அனைத்து வழக்கமான சுற்றுகளும் முடிந்த பிறகு, இத்தகைய அனைத்து வாக்குநிலையங்களின் VVPAT சீட்டுகளும் கட்டாயமாக VVPAT எண்ணிக்கை அமைவிடத்தில் எண்ணப்பட வேண்டும். முன்பு இருந்த 'வெற்றி வித்தியாசம்' சோதனை நீக்கப்பட்டுவிட்டது — VVPAT எண்ணிக்கை இப்போது அனைத்து சந்தர்ப்பங்களிலும் கட்டாயமாகும்."
+  },
+  {
+    category: "EVM — முடிவு காட்டவில்லை",
+    q: "புதிய பவர் பேக் பொருத்திய பிறகும் கூட கட்டுப்பாட்டு அலகு எண்ணிக்கையின்போது முடிவைக் காட்டவில்லை. அடுத்த நடவடிக்கை என்ன?",
+    options: [
+      "முந்தைய சுற்றின் முடிவை மதிப்பீடாகப் பயன்படுத்தவும்",
+      "CU-ஐ உதிரி அலகுடன் மாற்றி எண்ணிக்கையை மீண்டும் தொடங்கவும்",
+      "CU-ஐ அதன் பெட்டியில் RO பாதுகாப்பில் வைக்கவும்; அனைத்து வழக்கமான சுற்றுகளுக்குப் பிறகு அந்த வாக்குநிலையத்தின் VVPAT சீட்டுகளை எண்ணவும்",
+      "அந்த வாக்குநிலையத்திற்கு முடிவு இல்லை என அறிவிக்கவும்"
+    ],
+    answer: 2,
+    explanation: "விளக்கம்: EVM கையேட்டின் பத்தி 14.4 படி, புதிய பவர் பேக் பொருத்தியும் சிக்கல் தீரவில்லை என்றால், CU-ஐ அதன் பெட்டியில் வைத்து RO பாதுகாப்பில் வைக்க வேண்டும். மற்ற இயந்திரங்களின் எண்ணிக்கை வழக்கம்போல் தொடர வேண்டும். அனைத்து வழக்கமான சுற்றுகளுக்குப் பிறகு, அந்த வாக்குநிலையத்திற்குரிய VVPAT சீட்டுகள் எண்ணப்படும்."
+  },
+  {
+    category: "போலி வாக்கு நீக்கப்படவில்லை",
+    q: "போலி வாக்கு தரவு கட்டுப்பாட்டு அலகிலிருந்து நீக்கப்படவில்லை, ஆனால் போலி வாக்கின் VVPAT சீட்டுகள் நீக்கப்பட்டுவிட்டன [வழக்கு 2(i), ஜூன் 2025 ECI அறிவுறுத்தல்கள்]. சரியான நடைமுறை என்ன?",
+    options: [
+      "போலி வாக்கு எண்ணிக்கையை மொத்தத்திலிருந்து கழித்து CU-ஐ வழக்கமான சுற்றில் எண்ணவும்",
+      "CU-ஐ ஒதுக்கி வைக்கவும்; அனைத்து வழக்கமான சுற்றுகளுக்குப் பிறகு வேட்பாளர்வாரி வாக்குகளை கண்டறிய VVPAT எண்ணிக்கை அமைவிடத்தில் (VCB) VVPAT சீட்டுகளை எண்ணவும்",
+      "CU-ஐ ஒதுக்கி வைக்கவும்; வெற்றி வித்தியாசம் அந்த நிலையத்தில் பதிவான வாக்குகளை விட குறைவாக இருந்தால் மட்டுமே VVPAT சீட்டுகளை எண்ணவும்",
+      "VVPAT சீட்டுகள் சரியாக உள்ளதால் CU முடிவை நேரடியாக பயன்படுத்தவும்"
+    ],
+    answer: 1,
+    explanation: "விளக்கம்: ECI அறிவுறுத்தல் எண். 51/8/INST/2025-EMS (ஜூன் 2025) படி, வழக்கு 2(i)-இல் CU வழக்கமான சுற்றுகளின்போது ஒதுக்கி வைக்கப்படும். அனைத்து வழக்கமான சுற்றுகளும் முடிந்த பிறகு, இத்தகைய வாக்குநிலையங்களின் VVPAT சீட்டுகள் VVPAT எண்ணிக்கை அமைவிடத்தில் (VCB) கட்டாயமாக எண்ணப்பட வேண்டும். வெற்றி வித்தியாசம் சோதனை இல்லை — VVPAT எண்ணிக்கை கட்டாயம்."
+  },
+  {
+    category: "போலி வாக்கு நீக்கப்படவில்லை",
+    q: "CU-இலிருந்து போலி வாக்கு நீக்கப்படவில்லை மற்றும் VVPAT போலி வாக்கு சீட்டுகளும் நீக்கப்படவில்லை [வழக்கு 2(ii), ஜூன் 2025 ECI அறிவுறுத்தல்கள்]. அனைத்து வழக்கமான சுற்றுகளுக்குப் பிறகு வாக்குகள் எவ்வாறு கணக்கிடப்படும்?",
+    options: [
+      "VVPAT சீட்டுகள் எண்ணப்படும்; போலி வாக்கு சான்றிதழிலிருந்து வேட்பாளர்வாரி போலி வாக்கு எண்ணிக்கை கழிக்கப்பட்டு சரியான எண்ணிக்கை கண்டறியப்படும்",
+      "வெற்றி வித்தியாசம் அந்த வாக்குநிலையத்தில் பதிவான வாக்குகளை விட அதிகமாக இருந்தால் அந்த வாக்குநிலையம் இல்லாமல் முடிவு அறிவிக்கப்படும்",
+      "CU முடிவு விகிதாசார சரிசெய்தல் காரணியுடன் பயன்படுத்தப்படும்",
+      "CU மற்றும் VVPAT இரண்டும் பாதிக்கப்பட்டுள்ளதால் விஷயம் ஆணையத்திடம் அனுப்பப்படும்"
+    ],
+    answer: 0,
+    explanation: "விளக்கம்: ஜூன் 2025 ECI அறிவுறுத்தல்களின் வழக்கு 2(ii) படி, VVPAT சீட்டுகள் எண்ணப்படும் மற்றும் போலி வாக்கு சான்றிதழிலிருந்து வேட்பாளர்வாரி போலி வாக்கு எண்ணிக்கை கழிக்கப்பட்டு சரியான உண்மையான வாக்கு எண்ணிக்கை கண்டறியப்படும். CU நிராகரிக்கப்படும். வெற்றி வித்தியாசம் சோதனை நீக்கப்பட்டுவிட்டது."
+  },
+  {
+    category: "போலி வாக்கு நீக்கப்படவில்லை",
+    q: "போலி வாக்கு முடிவு கட்டுப்பாட்டு அலகிலிருந்து நீக்கப்பட்டுவிட்டது, ஆனால் VVPAT போலி வாக்கு சீட்டுகள் டிராப் பாக்சிலிருந்து நீக்கப்படவில்லை [வழக்கு 2(iv), ஜூன் 2025 ECI அறிவுறுத்தல்கள்]. வேட்பாளர்வாரி வாக்குகள் எவ்வாறு கண்டறியப்படும்?",
+    options: [
+      "VVPAT சீட்டுகளை எண்ணி மொத்தத்திலிருந்து வேட்பாளர்வாரி போலி வாக்கு எண்ணிக்கையை கழிக்கவும்",
+      "வேட்பாளர்வாரி முடிவை நேரடியாக கட்டுப்பாட்டு அலகிலிருந்தே கண்டறியலாம்",
+      "அந்த வாக்குநிலையத்தை எண்ணிக்கையிலிருந்து முழுவதுமாக நிராகரிக்கவும்",
+      "போலி வாக்கு சீட்டுகள் உட்பட அனைத்து VVPAT சீட்டுகளையும் எண்ணி இறுதி எண்ணிக்கையாக பயன்படுத்தவும்"
+    ],
+    answer: 1,
+    explanation: "விளக்கம்: வழக்கு 2(iv) தனித்துவமான சூழ்நிலை: CU-இலிருந்து போலி வாக்கு நீக்கப்பட்டுவிட்டது (CU தரவு சரியானது) ஆனால் VVPAT போலி வாக்கு சீட்டுகள் டிராப் பாக்சிலிருந்து நீக்கப்படவில்லை. CU-இன் மின்னணு தரவு சரியானதால், வேட்பாளர்வாரி வாக்குகளை நேரடியாக கட்டுப்பாட்டு அலகிலிருந்து கண்டறியலாம். இது நான்கு வழக்குகளில் CU முடிவு பயன்படுத்தப்படும் ஒரே வழக்கு — வழக்கு 2(i), 2(ii), மற்றும் 2(iii)-இல் CU நிராகரிக்கப்படும்."
+  },
+  {
+    category: "CU-இல் தேதி மற்றும் நேர முரண்பாடு",
+    q: "ஒரு கட்டுப்பாட்டு அலகு வாக்குப்பதிவின் தொடக்க/முடிவு தேதி மற்றும் நேரத்தில் முரண்பாட்டைக் காட்டுகிறது. இந்த வித்தியாசம் போலி வாக்கு சான்றிதழில் குறிப்பிட்ட தேதி மற்றும் நேரத்துடன் பொருந்துகிறது. என்ன நடவடிக்கை எடுக்கப்படும்?",
+    options: [
+      "CU-ஐ ஒதுக்கி வைத்து விஷயத்தை ஆணையத்திடம் அனுப்பவும்",
+      "இந்த வாக்குநிலையத்திற்கு மட்டும் VVPAT சீட்டுகளை எண்ணவும்",
+      "வேட்பாளர்கள்/அவர்களின் பிரதிநிதிகளுக்கு முரண்பாட்டை விளக்கி வழக்கமான முறையில் வாக்குகளை எண்ணவும்",
+      "முறையான விசாரணை முடியும் வரை அந்த CU எண்ணிக்கையை நிறுத்தி வைக்கவும்"
+    ],
+    answer: 2,
+    explanation: "விளக்கம்: தேதி மற்றும் நேர முரண்பாடு போலி வாக்கு சான்றிதழில் குறிப்பிட்ட வித்தியாசத்துடன் பொருந்தினால் (அதாவது, போலி வாக்கு நேரத்தால் விளக்கமளிக்கக்கூடியது), முரண்பாடு வேட்பாளர்களுக்கும் அவர்களின் பிரதிநிதிகளுக்கும் விளக்கப்பட வேண்டும் மற்றும் வாக்குகள் வழக்கமான முறையில் எண்ணப்பட வேண்டும். வித்தியாசம் போலி வாக்கு சான்றிதழுடன் பொருந்தவில்லை என்றால், விஷயம் ஆணையத்திடம் அனுப்பப்படும்."
+  },
+  {
+    category: "VVPAT சரிபார்ப்பு",
+    q: "மாநில சட்டமன்ற தேர்தலில் ஒரு சட்டமன்ற தொகுதிக்கு கட்டாய VVPAT சீட்டு சரிபார்ப்புக்காக எத்தனை வாக்குநிலையங்கள் தேர்வு செய்யப்படும்?",
+    options: ["3 வாக்குநிலையங்கள்", "5 வாக்குநிலையங்கள்", "10 வாக்குநிலையங்கள்", "தொகுதியில் உள்ள அனைத்து வாக்குநிலையங்களும்"],
+    answer: 1,
+    explanation: "விளக்கம்: மாநில சட்டமன்றங்களுக்கான பொதுத் தேர்தல்கள் மற்றும் இடைத்தேர்தல்களில் ஒவ்வொரு சட்டமன்ற தொகுதிக்கும் சீரற்ற முறையில் தேர்வு செய்யப்பட்ட 5 (ஐந்து) வாக்குநிலையங்களின் VVPAT சீட்டுகளின் கட்டாய சரிபார்ப்பு நடத்தப்பட வேண்டும்."
+  },
+  {
+    category: "VVPAT சரிபார்ப்பு",
+    q: "கட்டாய VVPAT சீட்டு எண்ணிக்கைக்குப் பிறகு, ஒரு வாக்குநிலையத்திற்கான EVM எண்ணிக்கைக்கும் VVPAT சீட்டு எண்ணிக்கைக்கும் இடையே வேறுபாடு உள்ளது. எந்த எண்ணிக்கை செல்லுபடியாகும்?",
+    options: [
+      "EVM (கட்டுப்பாட்டு அலகு) மின்னணு எண்ணிக்கை எப்போதும் செல்லுபடியாகும்",
+      "EVM எண்ணிக்கை மற்றும் VVPAT எண்ணிக்கையின் சராசரி எடுக்கப்படும்",
+      "VVPAT சீட்டு எண்ணிக்கை செல்லுபடியாகும் மற்றும் முடிவு தாள் அதன்படி திருத்தப்படும்",
+      "விஷயம் ஆணையத்திடம் அனுப்பப்படும்"
+    ],
+    answer: 2,
+    explanation: "விளக்கம்: EVM எண்ணிக்கைக்கும் VVPAT சீட்டு எண்ணிக்கைக்கும் இடையே வேறுபாடு இருந்தால், VVPAT சீட்டு எண்ணிக்கை செல்லுபடியாகும். முடிவு தாள் VVPAT சீட்டு எண்ணிக்கைக்கு ஏற்ப திருத்தப்பட வேண்டும். பொருந்தாமை இருந்தால், அந்த குறிப்பிட்ட EVM-இன் VVPAT சீட்டுகள் EVM எண்ணிக்கையுடன் அல்லது முந்தைய VVPAT சீட்டு எண்ணிக்கைகளில் ஒன்றுடன் பொருந்தும் வரை மீண்டும் எண்ணப்படும்."
+  },
+
+  // ── பகுதி 2: இறுதிக்கு முந்தைய சுற்று ────────────────────────────
+  {
+    category: "இறுதிக்கு முந்தைய சுற்று",
+    q: "ECI அறிவுறுத்தல் எண். 470/INST/EPS-2023 தேதி 23 செப்டம்பர் 2025 படி, தபால் வாக்கு எண்ணிக்கை முடிவதற்கு முன்பே EVM/VVPAT எண்ணிக்கையின் இறுதிக்கு முந்தைய (இரண்டாவது கடைசி) சுற்றை எடுக்க முடியுமா?",
+    options: [
+      "ஆம் — EVM எண்ணிக்கை தபால் வாக்கு எண்ணிக்கையின் நிலையை பொருட்படுத்தாமல் தொடரலாம்",
+      "இல்லை — EVM/VVPAT எண்ணிக்கையின் இறுதிக்கு முந்தைய சுற்று எண்ணிக்கை மையத்தில் தபால் வாக்குப் பத்திரங்களின் எண்ணிக்கை முடியும் வரை எடுக்கப்படக்கூடாது",
+      "ஆம் — கண்காணிப்பாளர் எழுத்துப்பூர்வமாக அனுமதி வழங்கினால் மட்டுமே",
+      "இல்லை — ஆனால் தபால் வாக்குகளின் எண்ணிக்கை 1000-ஐ தாண்டும்போது மட்டுமே பொருந்தும்"
+    ],
+    answer: 1,
+    explanation: "விளக்கம்: 23 செப்டம்பர் 2025 தேதியிட்ட ECI அறிவுறுத்தல் எண். 470/INST/EPS-2023 படி, இது 2019 அறிவுறுத்தலை இடமாற்றம் செய்கிறது, EVM/VVPAT எண்ணிக்கையின் இறுதிக்கு முந்தைய (இரண்டாவது கடைசி) சுற்று எண்ணிக்கை மையத்தில் தபால் வாக்குப் பத்திரங்களின் எண்ணிக்கை முடியும் வரை எடுக்கப்படக்கூடாது. இந்த விதி மீண்டும் நடைமுறைப்படுத்தப்பட்டுள்ளது. (விதிவிலக்கு: பாராளுமன்றத் தொகுதிகளில் பல எண்ணிக்கை மையங்களில் எண்ணிக்கை நடைபெறும்போது, தபால் வாக்கு எண்ணிக்கை நடைபெறும் மையத்தில் மட்டுமே இறுதிக்கு முந்தைய சுற்றில் நிறுத்த வேண்டும்.)"
+  },
+
+  // ── பகுதி 3: தபால் வாக்கு — நடைமுறை ────────────────────────────
+  {
+    category: "தபால் வாக்கு — நடைமுறை",
+    q: "எண்ணிக்கை தொடங்குவதற்கு நிர்ணயிக்கப்பட்ட நேரத்திற்கு முப்பது நிமிடங்கள் கழித்து ஒரு தபால் வாக்குப் பத்திரம் RO-இடம் பெறப்படுகிறது. அதனுடன் என்ன செய்ய வேண்டும்?",
+    options: [
+      "முடிவு அறிவிக்கப்படுவதற்கு முன்பே வந்துள்ளதால் திறந்து எண்ணலாம்",
+      "ஓட்டுநர் மூத்த குடிமகன் அல்லது ஊனமுற்றவராக இருந்தால் எண்ணலாம்",
+      "திறக்கவோ எண்ணவோ கூடாது; படிவம் 13-C-இல் உள்ள கவரில் குறிப்பு செய்து பெரிய கவரில் சீல் வைக்க வேண்டும்",
+      "வெற்றி வித்தியாசத்தை பாதிக்குமா என்று பார்த்து திறக்க வேண்டும்"
+    ],
+    answer: 2,
+    explanation: "விளக்கம்: எண்ணிக்கை தொடங்குவதற்கு நிர்ணயிக்கப்பட்ட நேரத்திற்கு முன்பாக RO-இடம் கிடைத்த தபால் வாக்குப் பத்திரங்கள் மட்டுமே எண்ணிக்கைக்கு எடுக்கப்படும். தாமதமாக வந்த படிவம் 13-C கவர் திறக்கவோ எண்ணவோ கூடாது. RO / அங்கீகரிக்கப்பட்ட ARO இதை கவரில் குறிப்பிட வேண்டும், மேலும் இத்தகைய கவர்கள் பெரிய கவரில் வைக்கப்பட்டு சீல் செய்யப்படும்."
+  },
+  {
+    category: "தபால் வாக்கு — நடைமுறை",
+    q: "படிவம் 13A-இல் உள்ள அறிவிப்பில் குறைபாடுகள் காரணமாக தபால் வாக்கை நிராகரிக்க முன்மொழியும் அனைத்து வழக்குகளையும் நிராகரிக்கப்பட்ட வகையில் வைப்பதற்கு முன்பு யார் தனிப்பட்ட முறையில் மறு-சரிபார்ப்பு செய்ய வேண்டும்?",
+    options: ["எண்ணிக்கை மேற்பார்வையாளர்", "தேர்தல் கண்காணிப்பாளர்", "திரும்பும் அதிகாரி (RO)", "தலைமை தேர்தல் அதிகாரி"],
+    answer: 2,
+    explanation: "விளக்கம்: படிவம் 13A அறிவிப்பில் உள்ள குறைபாடுகள் காரணமாக தபால் வாக்கை நிராகரிக்க முன்மொழியும் அனைத்து வழக்குகளும் நிராகரிக்கப்பட்ட வகையில் வைக்கப்படுவதற்கு முன்பு திரும்பும் அதிகாரியால் (RO) தனிப்பட்ட முறையில் மறு-சரிபார்ப்பு செய்யப்பட வேண்டும். இது செல்லுபடியாகும் தபால் வாக்குகளை தவறுதலாக நிராகரிப்பதிலிருந்து பாதுகாக்கும் கட்டாய நடவடிக்கை."
+  },
+
+  // ── பகுதி 4: தபால் வாக்கு — சூழ்நிலை அடிப்படையிலான கேள்விகள் ──
+  {
+    category: "தபால் வாக்கு — சூழ்நிலை",
+    q: "சூழ்நிலை: ஒரு தபால் வாக்கு கவர் (படிவம் 13-C) திறக்கப்படுகிறது. படிவம் 13-A அறிவிப்பு உள்ளது, ஆனால் ஓட்டுநர் அதில் கையொப்பம் இடவில்லை. சான்றளிக்கும் அதிகாரி கையொப்பமிட்டு தனது பெயர் மற்றும் பதவியை எழுதியுள்ளார், ஆனால் அதிகாரப்பூர்வ முத்திரை பதிக்கவில்லை. சரியான முடிவு என்ன?",
+    options: [
+      "ஏற்றுக்கொள்ளலாம் — ஓட்டுநரின் கையொப்பமும் சான்றளிக்கும் அதிகாரியின் முத்திரையும் கட்டாயமில்லை",
+      "ஏற்றுக்கொள்ளலாம் — சான்றளிக்கும் அதிகாரியின் விவரங்கள் ஓட்டுநரின் கையொப்பமின்மையை ஈடுசெய்கின்றன",
+      "நிராகரிக்கவும் — ஓட்டுநரால் கையொப்பமிடப்படாத அறிவிப்பு நிராகரிப்புக்கான சரியான காரணம்; சான்றளிக்கும் அதிகாரியின் முத்திரை இருந்தாலும் இல்லாவிட்டாலும் பரவாயில்லை",
+      "ஏற்றுக்கொள்ளலாம் — சான்றளிக்கும் அதிகாரியின் முத்திரை இல்லாமல் இருப்பது எல்லைக்கோட்டு வழக்கு; RO-விடம் அனுப்பவும்"
+    ],
+    answer: 2,
+    explanation: "விளக்கம்: படிவம் 13-A-இல் உள்ள அறிவிப்பு ஓட்டுநரால் சரியாக கையொப்பமிடப்பட்டிருக்க வேண்டும். கையொப்பமிடப்படாத அறிவிப்பு நிராகரிப்புக்கான கட்டாய காரணம். வாக்குப் பத்திரம் நிராகரிக்கப்பட வேண்டும். சான்றளிக்கும் அதிகாரியின் முத்திரை பற்றி தனியாக சொல்வதென்றால் — முத்திரை இல்லாமல் இருப்பது மட்டுமே நிராகரிப்புக்கான காரணமில்லை, அதிகாரி தனது பெயர் மற்றும் பதவியை படிவம் 13A-இல் எழுதியிருந்தால். ஆனால் ஓட்டுநரின் கையொப்பமில்லாத அறிவிப்பு தனித்தனியாகவே வாக்குப் பத்திரத்தை நிராகரிக்க போதுமானது."
+  },
+  {
+    category: "தபால் வாக்கு — சூழ்நிலை",
+    q: "சூழ்நிலை: படிவம் 13-C கவர் 'B' திறக்கப்படுகிறது. அறிவிப்பு (படிவம் 13-A) சரியாக உள்ளது மற்றும் ஓட்டுநரால் கையொப்பமிட்டு சான்றளிக்கப்பட்டுள்ளது. உள் கவர் 'A' (படிவம் 13-B) திறக்கப்பட்டபோது வாக்குப் பத்திரத்தில் வேட்பாளர் A-க்கு தெளிவான முத்திரை உள்ளது மற்றும் வேட்பாளர் B-இன் நிரலுக்கு அருகில் மிகவும் மங்கலான தவறான முத்திரையும் உள்ளது. வேட்பாளர் A-க்கு வாக்களிக்கும் நோக்கம் தெளிவாக உள்ளது. எண்ணிக்கை மேற்பார்வையாளர் என்ன செய்ய வேண்டும்?",
+    options: [
+      "நிராகரிக்கவும் — மற்ற வேட்பாளரின் நிரலுக்கு அருகில் எந்த முத்திரையும் நிராகரிப்புக்கான காரணம்",
+      "வேட்பாளர் A-க்கு வாக்காக எண்ணவும் — சட்டப்படி குறிப்பிட்ட முத்திரை தேவையில்லை; ஓட்டுநரின் நோக்கம் தெளிவாக இருந்தால் எந்த முத்திரையும் செல்லுபடியாகும்",
+      "நிலுவையில் வைத்து உடனடியாக RO-விடம் அனுப்பவும்",
+      "இரண்டு வேட்பாளர்களுக்கு அருகில் முத்திரைகள் இருப்பதால் ரத்தான வாக்காக எண்ணவும்"
+    ],
+    answer: 1,
+    explanation: "விளக்கம்: தபால் வாக்கில் ஓட்டுநர் குறிப்பிட்ட வகையில் முத்திரை இட சட்டப்படி எந்த தேவையும் இல்லை. ஓட்டுநர் ஒரு குறிப்பிட்ட வேட்பாளருக்கு வாக்களிக்கும் நோக்கத்தை தெளிவாக குறிப்பிட்டிருந்தால் எந்த முத்திரையும் செல்லுபடியாகும். தவறான முத்திரை இருந்தும் வேட்பாளர் A-க்கான நோக்கம் தெளிவாக இருந்தால் அது எண்ணப்பட வேண்டும். 'எந்த வேட்பாளருக்கு வாக்கு அளிக்கப்பட்டது என்று சந்தேகப்படும் வகையில்' முத்திரை இடப்பட்டிருந்தால் மட்டுமே வாக்கு நிராகரிக்கப்படும்."
+  },
+  {
+    category: "தபால் வாக்கு — சூழ்நிலை",
+    q: "சூழ்நிலை: படிவம் 13-C திறக்கப்பட்டபோது, வாக்குப் பத்திரம் கொண்ட உள் கவர் 'A' (படிவம் 13-B) மட்டுமே உள்ளது — படிவம் 13-A அறிவிப்பு கவரில் இல்லை. என்ன நடவடிக்கை எடுக்கப்படும்?",
+    options: [
+      "கவரிலிருந்து ஓட்டுநரின் அடையாளத்தை சரிபார்க்க முடியுமென்பதால் உள் கவர் 'A' திறந்து வாக்குப் பத்திரத்தை எண்ணலாம்",
+      "உள் கவர் 'A' திறக்காமலேயே வாக்குப் பத்திரம் நிராகரிக்கப்படும் — கவர் 'B'-க்குள் படிவம் 13-A இல்லாமல் இருப்பது நிராகரிப்புக்கான காரணம்",
+      "கவரை நிலுவையில் வைத்து ஓட்டுநரை தொடர்பு கொள்ள முயற்சிக்கவும்",
+      "உள் கவர் 'A' சீல் சரியாக உள்ளதால் வாக்கை ஏற்கலாம்"
+    ],
+    answer: 1,
+    explanation: "விளக்கம்: படிவம் 13-C-இல் கவர் 'B'-க்குள் படிவம் 13-A அறிவிப்பு கிடைக்கவில்லை என்றால், உள் கவர் 'A' (படிவம் 13-B) திறக்காமலேயே தபால் வாக்குப் பத்திரம் நிராகரிக்கப்பட வேண்டும். அறிவிப்பு ஓட்டுநரின் அடையாளத்தை சரிபார்க்கும் முக்கிய ஆவணம். சரிபார்ப்பு இல்லாமல் உள் கவரை திறப்பது வாக்குப் பத்திரத்தின் இரகசியத்தன்மையை சீர்குலைக்கும்."
+  },
+  {
+    category: "தபால் வாக்கு — சூழ்நிலை",
+    q: "சூழ்நிலை: ஓட்டுநர் சரியான கவர் 'B' (படிவம் 13-C)-இல் தபால் வாக்கை திருப்பி அனுப்பியுள்ளார். படிவம் 13-A அறிவிப்பு உள்ளது மற்றும் சரியாக சான்றளிக்கப்பட்டுள்ளது. ஆனால் ஓட்டுநர் வெளிக் கவர் 'B' (படிவம் 13-C)-இல் கையொப்பமிடவில்லை. எண்ணிக்கை மேற்பார்வையாளர் அதை நிராகரிக்க முன்மொழிகிறார். இது சரியா?",
+    options: [
+      "ஆம் — வெளிக் கவரில் ஓட்டுநரின் கையொப்பம் ஏற்பீட்டிற்கு கட்டாயம்",
+      "ஆம் — வெளிக் கவரில் கையொப்பமில்லாமல் இருப்பது நிராகரிப்பு காரணமாக குறிப்பிட்டுள்ளது",
+      "இல்லை — ஓட்டுநரின் வெளிக் கவர் 'B'-இல் கையொப்பமில்லாமல் இருப்பது நிராகரிப்புக்கான காரணமில்லை, படிவம் 13-A-இலிருந்து ஓட்டுநரின் அடையாளத்தை சரிபார்க்க முடிந்தால்",
+      "இல்லை — ஆனால் வாக்கை எண்ணுவதற்கு முன் கண்காணிப்பாளரிடம் அனுப்ப வேண்டும்"
+    ],
+    answer: 2,
+    explanation: "விளக்கம்: அனுப்புநர் (ஓட்டுநர்) வெளிக் கவர் 'B' (படிவம் 13-C)-இல் கையொப்பமிடவில்லை என்ற காரணத்திற்காக மட்டுமே தபால் வாக்குப் பத்திரம் நிராகரிக்கப்படக்கூடாது, அனுப்புநரின் அடையாளத்தை படிவம் 13-A-இல் உள்ள அவரது அறிவிப்பின் மூலம் சரிபார்க்க முடிந்தால். எண்ணிக்கை மேற்பார்வையாளர் இந்த ஒரே காரணத்திற்காக நிராகரிக்க முன்மொழிவது தவறு."
+  },
+  {
+    category: "தபால் வாக்கு — சூழ்நிலை",
+    q: "சூழ்நிலை: ஒரு தபால் வாக்குப் பத்திரத்தில் வேட்பாளர் B-க்கு வாக்களிப்பதற்கான தெளிவான முத்திரை உள்ளது. அதே வாக்குப் பத்திரத்தில் ஓட்டுநர் கீழே தனது பெயர் மற்றும் முகவரியையும் எழுதியுள்ளார். சரியான நடவடிக்கை என்ன?",
+    options: [
+      "வேட்பாளர் B-க்கு வாக்காக எண்ணவும் — ஓட்டுநரின் நோக்கம் தெளிவாக உள்ளது",
+      "பெயர் இருப்பதால் இறுதி முடிவிற்கு RO-விடம் அனுப்பவும்",
+      "நிராகரிக்கவும் — ஓட்டுநரை அடையாளம் காண உதவும் எந்த முத்திரை அல்லது எழுத்தும் இருந்தால் வாக்கு நிராகரிக்கப்பட வேண்டும்",
+      "எண்ணவும், ஆனால் எண்ணிக்கை பதிவேட்டில் அடையாள தகவலை குறிப்பிடவும்"
+    ],
+    answer: 2,
+    explanation: "விளக்கம்: ஓட்டுநரை அடையாளம் காண உதவும் எந்த முத்திரை அல்லது எழுத்தும் இருந்தால் தபால் வாக்குப் பத்திரம் நிராகரிக்கப்பட வேண்டும். ஓட்டுநர் வாக்குப் பத்திரத்தில் தனது பெயர் மற்றும் முகவரியை எழுதியிருப்பது அடையாள தகவலே ஆகும். வாக்கு எவ்வளவு தெளிவாக அளிக்கப்பட்டிருந்தாலும் இது வாக்கு இரகசியத்தன்மையை மீறுவதால் நிராகரிப்பிற்கான கட்டாய காரணம்."
+  },
+  {
+    category: "தபால் வாக்கு — சூழ்நிலை",
+    q: "சூழ்நிலை: படிவம் 13-A அறிவிப்பில் எழுதப்பட்ட வாக்குப் பத்திர வரிசை எண் படிவம் 13-B-இல் உள் கவர் 'A'-இல் குறிப்பிட்டுள்ள வரிசை எண்ணிலிருந்து வேறுபடுகிறது. என்ன நடவடிக்கை எடுக்கப்படும்?",
+    options: [
+      "எண்ணவும் — வரிசை எண்களில் சிறிய எழுத்துப் பிழைகள் வாக்குப் பத்திரத்தை செல்லாததாக்காது",
+      "உள் கவர் 'A' திறக்காமலேயே நிராகரிக்கவும் — படிவம் 13-A மற்றும் உள் கவர் 'A'-இடையே வரிசை எண் பொருந்தாமை நிராகரிப்புக்கான காரணம்",
+      "முடிவு எடுப்பதற்கு முன் உண்மையான வாக்குப் பத்திர வரிசை எண்ணை சரிபார்க்க உள் கவர் 'A' திறக்கவும்",
+      "அசல் அனுப்புதல் பதிவுகளை சரிபார்க்க RO-விடம் அனுப்பவும்"
+    ],
+    answer: 1,
+    explanation: "விளக்கம்: படிவம் 13-A அறிவிப்பில் உள்ள வாக்குப் பத்திர வரிசை எண் படிவம் 13-B-இல் உள் கவர் 'A'-இல் குறிப்பிட்ட வரிசை எண்ணிலிருந்து வேறுபட்டால், உள் கவர் 'A' திறக்காமலேயே வாக்குப் பத்திரம் நிராகரிக்கப்பட வேண்டும். இந்த பொருந்தாமை வாக்குப் பத்திரமும் அறிவிப்பும் ஒன்றுக்கொன்று சேர்ந்தவை அல்ல என்பதை சுட்டிக்காட்டுகிறது."
+  },
+  {
+    category: "தபால் வாக்கு — மறு-சரிபார்ப்பு",
+    q: "எண்ணிக்கைக்குப் பிறகு, வெற்றி வித்தியாசம் எண்ணிக்கையின்போது செல்லாத வாக்காக நிராகரிக்கப்பட்ட தபால் வாக்குப் பத்திரங்களின் எண்ணிக்கையை விட குறைவாக இருப்பது கண்டறியப்படுகிறது. முடிவு அறிவிப்பதற்கு முன்பு திரும்பும் அதிகாரி கட்டாயமாக என்ன செய்ய வேண்டும்?",
+    options: [
+      "செல்லுபடியான மற்றும் நிராகரிக்கப்பட்ட அனைத்து தபால் வாக்குப் பத்திரங்களையும் மீண்டும் எண்ணவும்",
+      "முடிவு அறிவிப்பதற்கு முன்பு நிராகரிக்கப்பட்ட அனைத்து தபால் வாக்குப் பத்திரங்களையும் மறு-சரிபார்ப்பு செய்யவும்",
+      "மேலும் வழிகாட்டுதலுக்கு விஷயத்தை தேர்தல் ஆணையத்திடம் அனுப்பவும்",
+      "செல்லாத வாக்குப் பத்திரங்கள் ஏற்கனவே முறையாக நிராகரிக்கப்பட்டுவிட்டதால் முடிவை அப்படியே அறிவிக்கவும்"
+    ],
+    answer: 1,
+    explanation: "விளக்கம்: ECI அறிவுறுத்தல் எண். 470/INST/EPS-2023 (23 செப்டம்பர் 2025) படி, வெற்றி வித்தியாசம் எண்ணிக்கையின்போது செல்லாத வாக்காக நிராகரிக்கப்பட்ட தபால் வாக்குப் பத்திரங்களின் எண்ணிக்கையை விட குறைவாக இருந்தால், முடிவு அறிவிப்பதற்கு முன்பு நிராகரிக்கப்பட்ட அனைத்து தபால் வாக்குப் பத்திரங்களும் திரும்பும் அதிகாரியால் கட்டாயமாக மறு-சரிபார்ப்பு செய்யப்பட வேண்டும். மறு-சரிபார்ப்பு நடவடிக்கைகள் முழுவதும் வீடியோ பதிவு செய்யப்பட வேண்டும்."
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = new Array(questions.length).fill(null);
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('q-number').textContent = `கேள்வி ${currentQ + 1}`;
+  document.getElementById('q-category').textContent = q.category;
+  document.getElementById('q-text').textContent = q.q;
+
+  const optionsDiv = document.getElementById('options');
+  optionsDiv.innerHTML = '';
+  const keys = ['அ', 'ஆ', 'இ', 'ஈ'];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-key">${keys[i]}.</span><span>${opt}</span>`;
+    btn.onclick = () => selectOption(i);
+    optionsDiv.appendChild(btn);
+  });
+
+  const expDiv = document.getElementById('explanation');
+  expDiv.className = 'explanation';
+  expDiv.innerHTML = '';
+
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+
+  prevBtn.disabled = currentQ === 0;
+  nextBtn.disabled = answered[currentQ] === null;
+
+  if (currentQ === questions.length - 1) {
+    nextBtn.textContent = 'முடிவுகளை காண →';
+  } else {
+    nextBtn.textContent = 'அடுத்தது →';
+  }
+
+  if (answered[currentQ] !== null) {
+    restoreAnswerState(currentQ);
+  }
+
+  updateProgress();
+}
+
+function selectOption(idx) {
+  if (answered[currentQ] !== null) return;
+
+  answered[currentQ] = idx;
+  const q = questions[currentQ];
+  const btns = document.querySelectorAll('.option-btn');
+
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.answer) {
+      btn.classList.add(idx === q.answer ? 'correct' : 'reveal');
+    }
+    if (i === idx && idx !== q.answer) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  if (idx === q.answer) score++;
+
+  const expDiv = document.getElementById('explanation');
+  expDiv.innerHTML = `<strong>விளக்கம்</strong>${q.explanation}`;
+  expDiv.classList.add('show');
+
+  document.getElementById('next-btn').disabled = false;
+  document.getElementById('score-label').textContent = `மதிப்பெண்: ${score}`;
+  updateProgress();
+}
+
+function restoreAnswerState(qIdx) {
+  const q = questions[qIdx];
+  const userAns = answered[qIdx];
+  const btns = document.querySelectorAll('.option-btn');
+
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.answer) {
+      btn.classList.add(userAns === q.answer ? 'correct' : 'reveal');
+    }
+    if (i === userAns && userAns !== q.answer) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  const expDiv = document.getElementById('explanation');
+  expDiv.innerHTML = `<strong>விளக்கம்</strong>${q.explanation}`;
+  expDiv.classList.add('show');
+}
+
+function navigate(dir) {
+  const newIdx = currentQ + dir;
+  if (newIdx < 0) return;
+  if (newIdx >= questions.length) {
+    showResults();
+    return;
+  }
+  currentQ = newIdx;
+  renderQuestion();
+}
+
+function updateProgress() {
+  const pct = ((currentQ + 1) / questions.length) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = `கேள்வி ${currentQ + 1} / ${questions.length}`;
+  document.getElementById('score-label').textContent = `மதிப்பெண்: ${score}`;
+}
+
+function showResults() {
+  document.getElementById('quiz-container').style.display = 'none';
+  const sc = document.getElementById('score-card');
+  sc.classList.add('show');
+
+  document.getElementById('final-score').textContent = score;
+  document.getElementById('final-denom').textContent = `/ ${questions.length}`;
+
+  let verdict, msg;
+  const pct = (score / questions.length) * 100;
+
+  if (pct >= 80) {
+    verdict = "பணிக்கு தயார்";
+    msg = "சிறந்த செயல்திறன்! நீங்கள் எண்ணிக்கை நடைமுறைகளில் வலுவான புரிதல் கொண்டுள்ளீர்கள் மற்றும் நம்பிக்கையுடன் சிக்கலான சூழ்நிலைகளை கையாள முடியும்.";
+  } else if (pct >= 60) {
+    verdict = "மீண்டும் படிக்கவும்";
+    msg = "நல்ல முயற்சி, ஆனால் எண்ணிக்கை நாளுக்கு முன்பு தவறு செய்த பகுதிகளை மீண்டும் படிக்கவும். குறிப்பாக சூழ்நிலை அடிப்படையிலான கேள்விகளில் கவனம் செலுத்தவும்.";
+  } else {
+    verdict = "மீண்டும் பயிற்சி தேவை";
+    msg = "எண்ணிக்கை பணியில் நியமிக்கப்படுவதற்கு முன்பு ECI கையேட்டின் அத்தியாயம் 14-ஐ முழுமையாக படிக்கவும்.";
+  }
+
+  document.getElementById('final-verdict').textContent = verdict;
+  document.getElementById('final-msg').textContent = msg;
+
+  const rl = document.getElementById('review-list');
+  rl.innerHTML = `<div class="review-heading">கேள்விவாரி மதிப்பாய்வு</div>`;
+  const keys = ['அ', 'ஆ', 'இ', 'ஈ'];
+  questions.forEach((q, i) => {
+    const isCorrect = answered[i] === q.answer;
+    const div = document.createElement('div');
+    div.className = `review-item ${isCorrect ? 'ok' : 'bad'}`;
+    div.innerHTML = `<div class="ri-q">கேள்வி ${i+1}. ${q.q}</div>
+      <div class="ri-ans">${isCorrect ? '✓ சரி' : '✗ தவறு'} — சரியான விடை: ${keys[q.answer]}. ${q.options[q.answer]}</div>`;
+    rl.appendChild(div);
+  });
+}
+
+function restart() {
+  currentQ = 0;
+  score = 0;
+  answered = new Array(questions.length).fill(null);
+  document.getElementById('quiz-container').style.display = 'block';
+  document.getElementById('score-card').classList.remove('show');
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
